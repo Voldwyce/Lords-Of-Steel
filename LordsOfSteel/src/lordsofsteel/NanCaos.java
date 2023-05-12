@@ -16,13 +16,16 @@ public class NanCaos extends Nan implements Caos {
     }
 
     @Override
-    public boolean atacPAReduida(Dau ...d) {
-        Dau dau1 = new Dau();
-        Dau dau2 = new Dau();
-        Dau dau3 = new Dau();
+    public boolean atacPAReduida(Dau ...daus) {
+          int sum = 0;
+        for (Dau dau : daus) {
+            sum += dau.llencar();
+        }
         
-        // Falta completar
-        return false;
+        int paReducida = getPa() / 2;
+        
+        return sum > paReducida;
+    }
     }
 
-}
+
