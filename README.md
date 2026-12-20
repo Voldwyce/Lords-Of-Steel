@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚔️ Lords of Steel
+# Lords of Steel
 
 A turn-based tactical RPG for the terminal, written in Java. Build a roster of fighters, pick their race and alignment, gear them up and watch dice-driven duels unfold turn by turn.
 
