@@ -1,77 +1,75 @@
-# LordsOfSteel
+<div align="center">
 
-Release 1.0
+# ⚔️ Lords of Steel
 
-## Descripció
-Lords Of Steel és un joc RPG basat en el combat tàctic entre personatges amb diferents classes i habilitats. El joc permet als jugadors crear, gestionar i lluitar amb els seus propis personatges en emocionants batalles.
+A turn-based tactical RPG for the terminal, written in Java. Build a roster of fighters, pick their race and alignment, gear them up and watch dice-driven duels unfold turn by turn.
 
-## Característiques
-El joc Lords Of Steel ofereix diverses característiques emocionants:
+![Java](https://img.shields.io/badge/Java_8+-0d1117?style=flat-square&logo=openjdk&logoColor=f89820)
+![OOP](https://img.shields.io/badge/OOP-inheritance_·_polymorphism-0d1117?style=flat-square)
+![License](https://img.shields.io/github/license/Voldwyce/Lords-Of-Steel?style=flat-square&color=a371f7)
 
-· Afegir un nou personatge: Els jugadors poden crear nous personatges amb diferents classes, habilitats i estadístiques per adaptar-se al seu estil de joc preferit.
+<img src="./screenshot.png" width="520" alt="Lords of Steel title screen and main menu in the terminal" />
 
-· Esborrar un personatge: Es permet als jugadors eliminar personatges existents del seu repertori si ja no els desitgen utilitzar.
+</div>
 
-· Editar un personatge: Els jugadors tenen l'opció de modificar les característiques, habilitats o estadístiques dels seus personatges existents per millorar-los o      adaptar-los a nous desafiaments.
+## Features
 
-· Combats automàtics amb registre: Durant els combats, el joc mostra un registre de les accions que es produeixen, permetent als jugadors seguir el desenvolupament de la batalla i veure els resultats de les seves estratègies.
+- **Character management:** create, edit and delete characters from a menu.
+- **4 races × 2 alignments:** every race comes in an *Order* and a *Chaos* version, each with its own passive (8 playable classes).
+- **Weapons** with different stats that change how a character fights.
+- **Levels and experience:** characters level up from their fights and get stronger.
+- **Automatic combat with a full log:** every roll, hit, dodge and point of damage is printed as it happens.
+- **ASCII art interface** with coloured output.
 
-· Interfície cuidada: El joc ofereix una interfície de joc ben dissenyada i intuïtiva per proporcionar una experiència de joc agradable i fàcil d'usar.
+## Combat system
 
-· Diferents classes i combinacions: El joc ofereix una varietat de classes de personatges amb habilitats úniques. Els jugadors poden experimentar i crear combinacions úniques de personatges per aconseguir un avantatge en el combat.
+Fights are turn-based: one character attacks while the other tries to dodge, and the roles swap every turn.
 
-· Sistema de nivell: Els personatges poden guanyar experiència i pujar de nivell en base al seu rendiment en el combat. Això permet millorar les seves estadístiques i  fer-los més poderosos.
+| Step | Rule |
+|---|---|
+| **Roll** | Every attempt rolls three 25‑sided dice |
+| **Attack** | Hits if the roll ≤ the attacker's Attack score (PA) |
+| **Dodge** | Avoids the hit if the roll ≤ the defender's Dodge score (PE) |
+| **Damage** | Otherwise the defender loses health (PS) equal to the attacker's Damage (PD) |
 
-· Armes: El joc ofereix una varietat d'armes amb diferents atributs i efectes. Els jugadors poden equipar els seus personatges amb armes per millorar les seves habilitats de combat.
+### Races and passives
 
-## Sistema de combat
+| Race | Specialty |
+|---|---|
+| **Nan** (dwarf) | Damage |
+| **Humà** (human) | Resistance |
+| **Mitjà** (halfling) | Dodge |
+| **Maia** | Attack chance |
 
-Aquest és un sistema de combat basat en torns, on cada personatge intenta atacar l'adversari i l'altre intenta esquivar l'atac en cada torn. Els papers s'intercanvien en el següent torn.
+| Alignment | Passive |
+|---|---|
+| **Ordre** (Order) | Restores 10 % of the character's starting health |
+| **Caos** (Chaos) | After a roll, tries a counter-attack at 50 % of its Attack score |
 
-*Llançament de Daus:*
+## How it's built
 
-Per determinar si un personatge encerta un atac o és capaç d'esquivar-ho, es realitza un llançament de tres daus de 25 cares per cada intent.
+Classic object-oriented design: an abstract `Personatge` (character) base class, one subclass per race and one per race + alignment (`NanOrdre`, `MaiaCaos`…), `Ordre` and `Caos` passives as interfaces, plus `Arma` (weapon) and `Dau` (die).
 
-· Atac: Si la tirada del dau és igual o inferior a la puntuació d'Atac del personatge (PA), aleshores l'atac és encertat i passa al torn de l'altre personatge per intentar esquivar-lo.
+```
+LordsOfSteel/src/lordsofsteel/
+├── LordsOfSteel.java      # menus, game loop and combat
+├── Personatge.java        # base character: stats, level, weapon
+├── Nan / Huma / Mitja / Maia.java          # races
+├── *Ordre.java / *Caos.java                # race + alignment classes
+├── Ordre.java / Caos.java                  # passives
+├── Arma.java              # weapons
+└── Dau.java               # dice
+```
 
-· Esquivada: En el torn de l'altre personatge, si la tirada del dau és inferior o igual a la seva puntuació d'Esquivada (PE), aleshores és capaç d'evitar l'atac amb èxit.
+## Run it
 
-· Dany: En cas contrari, si la tirada del dau del personatge que intenta esquivar és superior a la seva PE, aquest personatge perd punts de salut (PS) iguals a la puntuació de Dany (PD) de l'atacant.
+Requires **Java 8 or newer**.
 
-*Resultat del Combat:*
+```bash
+git clone https://github.com/Voldwyce/Lords-Of-Steel.git
+cd Lords-Of-Steel/LordsOfSteel
+javac -d out src/lordsofsteel/*.java
+java -cp out lordsofsteel.LordsOfSteel
+```
 
-A cada torn, es mostrarà el resultat de les tirades dels daus, si el personatge que ataca encerta l'atac o no, si l'altre personatge encerta o no l'esquivada i, en cas contrari, els seus PS després de restar el dany rebut.
-
-## Clases i pasives
-
-· Nan: Els personatges de la classe "Nan" es especialitzen en el dany.
-
-· Humà: Els personatges de la classe "Humà" es especialitzen en la resistència.
-
-· Mitlà: Els personatges de la classe "Mitjà" es especialitzen en l'esquivada.
-
-· Maia: Els personatges de la classe "Maia" es especialitzen en la probabilitat d'atac.
-
-*ORDRE:* 
-Aquesta passiva permet restaurar un 10% dels punts de salut (PS) inicials del personatge.
-
-*CAOS:*
-Aquesta passiva rep el resultat d'una tirada de daus i intenta realitzar un contraatac amb una puntuació d'atac (PA) reduïda en un 50%.
-
-
-## Requisits del sistema
-Per poder jugar a Lords Of Steel, es requereix:
-
-· Java 8 o superior instal·lat en el sistema.
-· Una màquina amb suficient potència per executar el joc sense problemes.
-
-## Instruccions d'ús
-· Descarrega el codi font de Lords Of Steel des del repositori.
-
-· Compila el codi font per generar l'executable del joc.
-
-· Executa el joc mitjançant la comanda java LordsOfSteel.
-
-· Segueix les instruccions que apareixen a la pantalla per gestionar els personatges, iniciar combats i divertirte en aquest emocionant mon!!
-
-Nota: També pots executar-lo directament des del teu ide preferit compatible amb java (NetBeans o IntelliJ recomanats).
+You can also open the `LordsOfSteel` folder in NetBeans or IntelliJ and run it from there. The in-game text is in Catalan.
